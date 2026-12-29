@@ -20,7 +20,8 @@
   },
   "devDependencies": {
     "eslint": "^10.1.0",
-    "mocha": "^11.7.5"
+    "mocha": "^11.7.5",
+    "vue-eslint-parser": "^10.5.1"
   },
   "engines": {
     "node": ">=0.10.0"

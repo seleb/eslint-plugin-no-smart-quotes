@@ -42,3 +42,26 @@ Then configure the rules you want to use under the rules section.
     }
 }
 ```
+
+### Vue single-file components
+
+If you already use [vue-eslint-parser](https://github.com/vuejs/vue-eslint-parser)
+for `.vue` files, enable the rule in that configuration. It checks both
+`<script>` and `<template>`, including text, attributes and expressions such
+as `{{ t('It’s ready') }}`. The parser is only needed for Vue files.
+
+For example, install `vue-eslint-parser` as a development dependency and add
+this entry to your ESLint flat config:
+
+```js
+// eslint.config.cjs
+module.exports = [{
+    files: ["**/*.vue"],
+    languageOptions: { parser: require("vue-eslint-parser") },
+    plugins: { "no-smart-quotes": require("eslint-plugin-no-smart-quotes") },
+    rules: { "no-smart-quotes/no-smart-quotes": "error" },
+}];
+```
+
+For TypeScript, keep `vue-eslint-parser` as the outer parser and set
+`languageOptions.parserOptions.parser` to your TypeScript parser.

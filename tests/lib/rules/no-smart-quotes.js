@@ -63,6 +63,10 @@ ruleTester.run("no-smart-quotes", rule, {
             message: `Strings must use straight quotes.`,
         }],
     }, {
+        code: `<input title="“ok”" placeholder='It’s' value={'It’s'} />`,
+        output: `<input title="&quot;ok&quot;" placeholder='It&#39;s' value={'It\\'s'} />`,
+        errors: 3,
+    }, {
         code: "var template = `It’s a straight apostrophe!`;",
         output: "var template = `It's a straight apostrophe!`;",
         errors: [{
